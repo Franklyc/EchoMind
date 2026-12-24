@@ -24,7 +24,7 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.045em}
 #live{width:100%;height:clamp(96px,13vw,190px);display:block}
 #try{--rec:clamp(96px,13vw,190px)}
 #try[data-state=idle]{--rec:clamp(170px,30vw,460px)}
-#try:not([data-state=idle]){min-height:100svh}
+#try:not([data-state=idle]){min-height:min(100svh,980px)}
 #clock{font-size:clamp(24px,3.4vw,52px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #words{grid-column:1/-1;margin:0;align-self:start;font-size:clamp(27px,4.3vw,68px);line-height:1.1;letter-spacing:-.035em;text-wrap:pretty}
 #words span{opacity:0;transition:opacity .15s;white-space:pre-wrap}
@@ -70,6 +70,7 @@ footer span{margin-left:auto}
 
 @media(max-width:720px){
   #try{grid-template-columns:auto 1fr;grid-template-rows:none}
+  #try:not([data-state=idle]){min-height:640px}
   #clock{grid-column:2;grid-row:1;justify-self:end}
   #live{grid-column:1/-1}
   #install ol,nav{grid-template-columns:1fr}
