@@ -69,7 +69,7 @@ footer a{min-height:44px;display:grid;place-items:center}
 footer span{margin-left:auto}
 
 @media(max-width:720px){
-  #try{grid-template-columns:auto 1fr}
+  #try{grid-template-columns:auto 1fr;grid-template-rows:none}
   #clock{grid-column:2;grid-row:1;justify-self:end}
   #live{grid-column:1/-1}
   #install ol,nav{grid-template-columns:1fr}
