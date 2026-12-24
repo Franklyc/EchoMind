@@ -14,14 +14,17 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.045em}
 #wall header a{min-height:44px;display:grid;place-items:center}
 
 /* one take: record, transcribe, ask */
-#try{background:var(--ink);color:var(--white);min-height:100svh;padding:clamp(28px,5vw,80px) var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:clamp(20px,3vw,48px);align-items:center;align-content:start}
-#rec{width:clamp(96px,13vw,190px);aspect-ratio:1;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:transform .2s}
+#try{background:var(--ink);color:var(--white);padding:clamp(36px,6vw,96px) var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:clamp(20px,3vw,48px);align-items:center;align-content:start}
+#rec{width:var(--rec);aspect-ratio:1;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:transform .2s,width .5s cubic-bezier(.3,1,.3,1)}
 #rec:active{transform:scale(.94)}
 #rec i{width:34%;aspect-ratio:1;background:var(--ink);border-radius:50%;transition:border-radius .25s}
 [data-state=recording] #rec i{border-radius:0}
 [data-state=idle] #rec{animation:call 2.4s infinite}
 @keyframes call{0%{box-shadow:0 0 0 0 #ff5a1f99}70%,to{box-shadow:0 0 0 36px #ff5a1f00}}
 #live{width:100%;height:clamp(96px,13vw,190px);display:block}
+#try{--rec:clamp(96px,13vw,190px)}
+#try[data-state=idle]{--rec:clamp(170px,30vw,460px)}
+#try:not([data-state=idle]){min-height:100svh}
 #clock{font-size:clamp(24px,3.4vw,52px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #words{grid-column:1/-1;margin:0;align-self:start;font-size:clamp(27px,4.3vw,68px);line-height:1.1;letter-spacing:-.035em;text-wrap:pretty}
 #words span{opacity:0;transition:opacity .15s;white-space:pre-wrap}
@@ -66,7 +69,7 @@ footer a{min-height:44px;display:grid;place-items:center}
 footer span{margin-left:auto}
 
 @media(max-width:720px){
-  #try{grid-template-columns:auto 1fr;min-height:92svh}
+  #try{grid-template-columns:auto 1fr}
   #clock{grid-column:2;grid-row:1;justify-self:end}
   #live{grid-column:1/-1}
   #install ol,nav{grid-template-columns:1fr}

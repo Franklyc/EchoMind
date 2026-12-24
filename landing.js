@@ -166,10 +166,11 @@ $('copy').onclick = async () => {
 
 /* ---------- run only what is on screen ---------- */
 const seen = new Set();
-const watch = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+const watch = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { rootMargin: '200px' });
 watch.observe(wall); watch.observe(live);
 const fitAll = () => { lay(); [lx, LW, LH] = setup(live); if (still) { drawWall(4000); drawLive(0); } };
 new ResizeObserver(fitAll).observe(wall);
+new ResizeObserver(() => { [lx, LW, LH] = setup(live); drawLive(0); }).observe(live);
 fitAll();
 document.fonts?.load(`700 40px "Familjen Grotesk"`).then(fitAll);
 if (!still) (function frame(time) {
