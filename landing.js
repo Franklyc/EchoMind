@@ -106,7 +106,7 @@ const drawLive = time => {
   const show = level.slice(-n);
   for (let i = 0; i < n; i++) {
     const v = show[show.length - n + i];
-    const h = Math.max(bar, (v || 0) * LH);
+    const h = Math.min(LH, Math.max(bar, (v || 0) * LH));
     lx.fillStyle = v === undefined ? '#4a2a1b' : '#fff';
     lx.beginPath(); lx.roundRect(i * pitch, (LH - h) / 2, bar, h, 3); lx.fill();
   }
